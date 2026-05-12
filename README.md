@@ -1,58 +1,506 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Laravel Study Group API
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+REST API sederhana menggunakan Laravel 11 dengan JWT Authentication, CRUD Product, dan relasi Eloquent Category-Product.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+# Features
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- JWT Authentication
+- Register & Login API
+- Protected Route dengan JWT
+- CRUD Product
+- Relasi Category dan Product
+- Search Product
+- Pagination
+- Validation Request
+- JSON Exception Handler
+- Eager Loading Relation
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+# Requirements
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- PHP >= 8.2
+- Composer
+- MySQL / PostgreSQL
+- Git
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+# Installation
 
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Clone repository:
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone <repository-url>
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Masuk ke folder project:
 
-## Contributing
+```bash
+cd laravel-studygroup-api
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Install dependency:
 
-## Code of Conduct
+```bash
+composer install
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Copy file env:
 
-## Security Vulnerabilities
+```bash
+cp .env.example .env
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Generate application key:
 
-## License
+```bash
+php artisan key:generate
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+---
+
+# Environment Setup
+
+Atur database di file `.env`
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=laravel_studygroup_api
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+---
+
+# JWT Setup
+
+Install JWT package:
+
+```bash
+composer require tymon/jwt-auth
+```
+
+Publish JWT config:
+
+```bash
+php artisan vendor:publish --provider="Tymon\JWTAuth\Providers\LaravelServiceProvider"
+```
+
+Generate JWT secret:
+
+```bash
+php artisan jwt:secret
+```
+
+---
+
+# Migration
+
+Jalankan migration:
+
+```bash
+php artisan migrate
+```
+
+---
+
+# Seeder
+
+Jalankan seeder category:
+
+```bash
+php artisan db:seed
+```
+
+Seeder akan membuat beberapa category default:
+- Elektronik
+- Fashion
+- Makanan
+- Minuman
+- Olahraga
+
+---
+
+# Run Project
+
+```bash
+php artisan serve
+```
+
+Base URL:
+
+```text
+http://localhost:8000
+```
+
+---
+
+# Authentication
+
+Gunakan JWT token pada header request:
+
+```text
+Authorization: Bearer TOKEN_KAMU
+```
+
+---
+
+# API Endpoints
+
+# Auth
+
+## Register
+
+Endpoint:
+
+```http
+POST /api/auth/register
+```
+
+Request Body:
+
+```json
+{
+  "name": "Will",
+  "email": "will@mail.com",
+  "password": "12345678"
+}
+```
+
+Response:
+
+```json
+{
+  "message": "Register berhasil",
+  "user": {
+    "id": 1,
+    "name": "Will",
+    "email": "will@mail.com"
+  },
+  "token": "jwt_token",
+  "token_type": "bearer"
+}
+```
+
+---
+
+## Login
+
+Endpoint:
+
+```http
+POST /api/auth/login
+```
+
+Request Body:
+
+```json
+{
+  "email": "will@mail.com",
+  "password": "12345678"
+}
+```
+
+Response:
+
+```json
+{
+  "message": "Login berhasil",
+  "user": {
+    "id": 1,
+    "name": "Will",
+    "email": "will@mail.com"
+  },
+  "token": "jwt_token",
+  "token_type": "bearer"
+}
+```
+
+---
+
+## Get Current User
+
+Endpoint:
+
+```http
+GET /api/auth/me
+```
+
+Headers:
+
+```text
+Authorization: Bearer TOKEN_KAMU
+```
+
+Response:
+
+```json
+{
+  "message": "Data user berhasil diambil",
+  "user": {
+    "id": 1,
+    "name": "Will",
+    "email": "will@mail.com"
+  }
+}
+```
+
+---
+
+## Logout
+
+Endpoint:
+
+```http
+POST /api/auth/logout
+```
+
+Response:
+
+```json
+{
+  "message": "Logout berhasil"
+}
+```
+
+---
+
+# Product API
+
+## Get Products
+
+Endpoint:
+
+```http
+GET /api/products
+```
+
+Support query:
+
+```text
+?search=laptop
+?page=1
+?include=category
+```
+
+Example:
+
+```http
+GET /api/products?include=category
+```
+
+Response:
+
+```json
+{
+  "message": "Data product berhasil diambil",
+  "data": {
+    "current_page": 1,
+    "data": [
+      {
+        "id": 1,
+        "name": "Laptop ASUS",
+        "description": "Laptop gaming",
+        "price": 15000000,
+        "stock": 5,
+        "category": {
+          "id": 1,
+          "name": "Elektronik"
+        }
+      }
+    ]
+  }
+}
+```
+
+---
+
+## Create Product
+
+Endpoint:
+
+```http
+POST /api/products
+```
+
+Request Body:
+
+```json
+{
+  "name": "Laptop ASUS",
+  "description": "Laptop gaming",
+  "price": 15000000,
+  "stock": 5,
+  "internal_note": "Gudang A",
+  "category_id": 1
+}
+```
+
+Response:
+
+```json
+{
+  "message": "Product berhasil dibuat",
+  "data": {
+    "id": 1,
+    "name": "Laptop ASUS"
+  }
+}
+```
+
+---
+
+## Get Product Detail
+
+Endpoint:
+
+```http
+GET /api/products/1
+```
+
+Response:
+
+```json
+{
+  "message": "Detail product berhasil diambil",
+  "data": {
+    "id": 1,
+    "name": "Laptop ASUS",
+    "category": {
+      "id": 1,
+      "name": "Elektronik"
+    }
+  }
+}
+```
+
+---
+
+## Update Product
+
+Endpoint:
+
+```http
+PUT /api/products/1
+```
+
+Request Body:
+
+```json
+{
+  "name": "Laptop Lenovo",
+  "description": "Updated",
+  "price": 12000000,
+  "stock": 10,
+  "internal_note": "Gudang B",
+  "category_id": 1
+}
+```
+
+Response:
+
+```json
+{
+  "message": "Product berhasil diupdate"
+}
+```
+
+---
+
+## Delete Product
+
+Endpoint:
+
+```http
+DELETE /api/products/1
+```
+
+Response:
+
+```json
+{
+  "message": "Product berhasil dihapus"
+}
+```
+
+---
+
+# Error Response
+
+## Validation Error
+
+```json
+{
+  "message": "Validasi gagal",
+  "errors": {
+    "email": [
+      "The email field is required."
+    ]
+  }
+}
+```
+
+Status Code:
+
+```text
+422 Unprocessable Entity
+```
+
+---
+
+## Unauthorized
+
+```json
+{
+  "message": "Unauthorized"
+}
+```
+
+Status Code:
+
+```text
+401 Unauthorized
+```
+
+---
+
+## Endpoint Not Found
+
+```json
+{
+  "message": "Endpoint tidak ditemukan"
+}
+```
+
+Status Code:
+
+```text
+404 Not Found
+```
+
+---
+
+# Testing API
+
+Gunakan:
+- Postman
+- Thunder Client
+- Insomnia
+
+Tambahkan header:
+
+```text
+Accept: application/json
+Authorization: Bearer TOKEN_KAMU
+```
+
+---
+
+# Author
+
+Wildan Bugi Rivansyah
